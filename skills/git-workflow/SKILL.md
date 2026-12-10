@@ -176,6 +176,7 @@ npx prettier --write $CHANGED
 | origin/main 기준으로 브랜치 생성(fork 환경에서) | fork면 항상 `upstream/main`, fetch 먼저 |
 | rebase 충돌 자동 해결 시도 | 멈추고 사용자에게 보고 (`--abort` 금지) |
 | PR base remote 헷갈림 | fork = upstream/main, 일반 = origin/main. 추측 말고 BASE_REMOTE 따름 |
+| Bitbucket 레포에 `gh pr create` | remote URL 먼저 확인. bitbucket.org면 curl API |
 | 미커밋 변경 있는데 브랜치 삭제 | `git status` 먼저, 있으면 stop |
 | `git pull` (merge 방식) 사용 | 항상 `--rebase`. 일직선 유지 |
 | 일반 merge / `--no-ff`로 main 머지 | 항상 `git merge --squash`, GitHub은 "Squash and merge" |
