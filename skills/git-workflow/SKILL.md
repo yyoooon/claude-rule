@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Use when working on git branches/merges and the user issues a Korean shortcut — "브랜치 생성해 줘", "00000 브랜치 만들어줘", "브랜치 최신화 해줘", "최신화 해줘", "브랜치 정리해줘", "브랜치 지워줘", "pr 올려줘", "PR 보내줘", "pr 만들어줘", "머지해줘", "squash 머지해줘", "lint 정리해줘", "포맷 맞춰줘". Auto-detects base remote: `upstream` if present (fork workflow), otherwise `origin` (single-remote repo). Works for both fork and non-fork repos.
+description: Use when working on git branches/merges and the user issues a Korean shortcut — "브랜치 생성해 줘", "00000 브랜치 만들어줘", "브랜치 최신화 해줘", "최신화 해줘", "브랜치 정리해줘", "브랜치 지워줘", "pr 올려줘", "PR 보내줘", "pr 만들어줘", "머지해줘", "squash 머지해줘", "lint 정리해줘", "포맷 맞춰줘". Auto-detects base remote: `upstream` if present (fork workflow), otherwise `origin` (single-remote repo). Works for both fork and non-fork repos. Supports GitHub (`gh`) and Bitbucket (REST API + token in ~/.config/bitbucket/secrets.env), detected from the remote URL.
 ---
 
 # Git Workflow
