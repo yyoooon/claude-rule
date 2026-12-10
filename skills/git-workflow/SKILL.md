@@ -149,6 +149,7 @@ git merge --squash "$FEATURE"
 
 - `--squash` 외 머지(`git merge`, `git merge --no-ff`, rebase merge) 금지
 - GitHub PR을 통한 머지면 반드시 **"Squash and merge"** 옵션. "Create a merge commit" / "Rebase and merge" 선택 금지
+- Bitbucket PR 머지면 Merge strategy **"Squash"**. "Merge commit" / "Fast forward" 선택 금지
 - squash 후 commit은 자동 실행 금지 (CLAUDE.md "자동 커밋 금지" 규칙). 메시지 후보 + `git status` 보고 후 사용자가 확정
 - feature 브랜치 삭제는 사용자 명시 요청 시만
 
