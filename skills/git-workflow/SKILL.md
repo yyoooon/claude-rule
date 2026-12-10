@@ -81,7 +81,37 @@ git log $BASE_REMOTE/main..HEAD --oneline   # 커밋 목록 확인
 git diff $BASE_REMOTE/main...HEAD            # diff 리뷰
 ```
 
-**PR 생성 — base remote에 따라 분기**:
+**호스트 판별 — remote URL로**:
+
+```bash
+git remote get-url $BASE_REMOTE   # bitbucket.org 포함 → Bitbucket, github.com → GitHub
+```
+
+#### Bitbucket — `gh` 대신 REST API(curl)
+
+토큰은 `~/.config/bitbucket/secrets.env`(`BB_EMAIL`·`BB_API_TOKEN`). 값 출력 금지. zsh에선 `bash -c` 로 감싼다.
+
+```bash
+bash -c '
+set -a; source ~/.config/bitbucket/secrets.env; set +a
+DEST=$(git remote get-url '"$BASE_REMOTE"' | sed -E "s#.*bitbucket.org[:/]##; s#\.git\$##")   # ws/repo
+SRC=$(git remote get-url origin | sed -E "s#.*bitbucket.org[:/]##; s#\.git\$##")
+BRANCH=$(git branch --show-current)
+jq -n --arg t "<제목>" --arg d "<본문 markdown>" --arg b "$BRANCH" --arg s "$SRC" \
+  "{title:\$t, description:\$d, source:{branch:{name:\$b}, repository:{full_name:\$s}},
+    destination:{branch:{name:\"main\"}}, close_source_branch:true}" |
+curl -s -w "\nHTTP %{http_code}\n" -u "$BB_EMAIL:$BB_API_TOKEN" -H "Content-Type: application/json" \
+  -X POST "https://api.bitbucket.org/2.0/repositories/$DEST/pullrequests" -d @- |
+jq -R "fromjson? | .links.html.href // .error // ." 
+'
+```
+
+- 단일 remote면 `SRC` = `DEST` (같은 레포). fork면 `SRC` = origin 레포 → cross-repo PR
+- 브랜치가 원격에 없으면 먼저 `git push -u origin <branch>`
+- 결과: 성공 시 PR 링크(HTTP 201). **401** → 토큰 만료 → 재발급 안내(`id.atlassian.com/manage-profile/security/api-tokens`), **403** → scope 부족(`write:pullrequest:bitbucket`)
+- 본문은 `jq --arg` 로만 넣는다 — 문자열을 JSON에 직접 이어 붙이면 따옴표·줄바꿈에서 깨진다
+
+#### GitHub — `gh` (base remote에 따라 분기)
 
 ```bash
 if [ "$BASE_REMOTE" = "upstream" ]; then

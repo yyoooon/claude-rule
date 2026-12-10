@@ -213,6 +213,7 @@ Do NOT trust `lint pass` as a proxy — lint catches import order, not cross-fil
 ## Common Mistakes
 
 - **Running from a nested worktree** — script refuses; switch to the main checkout first.
+- **Inlining a non-ASCII prompt into `cmux send`** — Korean text typed via `printf %q` arrives as `$'\NNN'` garbage and long lines split, so nothing runs. spawn.sh/relaunch.sh write each prompt to a `$TMPDIR/claude-spawn-prompt.*` file and send `claude "$(cat <file>)"` (ASCII only). Don't hand-roll `cmux send "claude <한글>"` either.
 - **Suffix collision** (`.worktrees/login` already exists) — script errors and skips that suffix; pick a different one.
 - **Detached HEAD** — script refuses; the source branch needs a name.
 - **`PORT` already set in `.env.local`** — script overrides it; if the user wanted a custom value they must edit after.

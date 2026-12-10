@@ -358,7 +358,12 @@ for ((i=0; i<N; i++)); do
   CD_CMD="cd $(printf '%q' "$WTREE_ABS")"
   DEV_BLOCK=$(build_dev_block "$WTREE_REL" "$PORT")
   if [[ -n "$PROMPT" ]]; then
-    CLAUDE_CMD="claude $(printf '%q' "$PROMPT")"
+    # Non-ASCII (e.g. Korean) prompts get mangled when typed into the tab via
+    # `cmux send` (printf %q escapes bytes as $'\NNN', long lines get split).
+    # Pass the prompt through a file so only ASCII goes over cmux send.
+    PROMPT_FILE=$(mktemp "${TMPDIR:-/tmp}/claude-spawn-prompt.XXXXXX")
+    printf '%s' "$PROMPT" > "$PROMPT_FILE"
+    CLAUDE_CMD="claude \"\$(cat $(printf '%q' "$PROMPT_FILE"))\""
   else
     CLAUDE_CMD="claude"
   fi
